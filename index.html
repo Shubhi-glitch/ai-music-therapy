@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Music Therapy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>🎵 AI Music Therapy</h1>
+<p class="subtitle">Real-Time Emotion Based Music Recommendation</p>
+
+<div class="camera-wrapper">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="overlay"></canvas>
+    <div id="emotionBadge">Waiting...</div>
+</div>
+
+<div class="analytics">
+    <p>Total Detections: <span id="totalCount">0</span></p>
+    <p>Most Frequent Emotion: <span id="mostEmotion">None</span></p>
+</div>
+
+<audio id="audioPlayer" controls></audio>
+
+<canvas id="emotionChart"></canvas>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
