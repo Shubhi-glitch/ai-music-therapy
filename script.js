@@ -28,8 +28,18 @@ async function startCamera() {
 }
 
 async function init() {
-    await loadModels();
-    await startCamera();
+    try {
+        await loadModels();
+    } catch (error) {
+        badge.innerText = "Could not load the model. Refresh the page.";
+        return;
+    }
+
+    try {
+        await startCamera();
+    } catch (error) {
+        badge.innerText = "Allow camera access, then refresh";
+    }
 }
 
 init();
@@ -133,6 +143,14 @@ const emotionChart = new Chart(ctxChart, {
             data: Object.values(emotionCounts),
             backgroundColor: "#00ffc8"
         }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        color: "#fff",
+        scales: {
+            x: { ticks: { color: "#fff" } },
+            y: { beginAtZero: true, ticks: { color: "#fff", precision: 0 } }
+        }
     }
 });
 
