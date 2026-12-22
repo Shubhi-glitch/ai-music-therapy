@@ -1,91 +1,34 @@
-# 🎵 AI Music Therapy Using Facial Expressions
+# AI Music Therapy
 
-An AI-powered web application that detects real-time facial emotions using computer vision and automatically plays music based on the detected mood.
+Reads your facial expression through the webcam and plays music to match it. Everything runs in the browser, so no video leaves your device.
 
-This project was developed as a Final Year Project.
+**[Try the live demo](https://ai-music-therapy.vercel.app/)** (needs a camera)
 
----
+Final-year project, B.Tech Computer Science, KIIT.
 
-## 🚀 Live Demo
+## How it works
 
-https://ai-music-therapy.vercel.app/
+1. `face-api.js` finds the face in each video frame
+2. A small neural network scores seven expressions: happy, sad, angry, neutral, surprised, fearful and disgusted
+3. When the strongest one changes, the page switches the song and the background
+4. A chart keeps count of the moods it has seen
 
----
+## Built with
 
-## 📌 Features
+HTML, CSS and JavaScript, `face-api.js` with models stored in the repository, Chart.js, deployed on Vercel.
 
-- 🎥 Real-time Face Detection using face-api.js
-- 😊 Emotion Detection (Happy, Sad, Angry, Neutral, Surprised, Fearful, Disgusted)
-- 🎵 Automatic Music Recommendation based on emotion
-- 📊 Emotion Confidence Percentage Display
-- 📈 Emotion History Graph (Chart.js)
-- 🎨 Animated Background based on mood
-- 📊 Mood Analytics Panel
-- 🌐 Fully Deployed on Vercel
+## Run it
 
----
+```bash
+git clone https://github.com/Shubhi-glitch/ai-music-therapy.git
+cd ai-music-therapy
+npx http-server
+```
 
-## 🛠️ Tech Stack
+Open the address it prints and allow the camera. Opening `index.html` directly does not work, because browsers block model files loaded that way.
 
-- HTML5
-- CSS3 (Advanced UI Design)
-- JavaScript (ES6)
-- face-api.js
-- Chart.js
-- Git & GitHub
-- Vercel (Deployment)
+## Limits
 
----
-
-## 🧠 How It Works
-
-1. Camera captures live video.
-2. face-api.js detects face and facial expressions.
-3. The dominant emotion is calculated.
-4. Emotion confidence percentage is displayed.
-5. Corresponding song is played automatically.
-6. Emotion data is stored and visualized in analytics graph.
-
----
-
-## 📂 Project Structure
-music-therapy/
-│
-├── index.html
-├── style.css
-├── script.js
-├── models/
-└── songs/
-
----
-
-## 🌍 Deployment
-
-The project is deployed using Vercel for seamless global access.
-
----
-
-## 📈 Future Improvements
-
-- Spotify API Integration
-- User Mood Tracking Dashboard
-- Dark/Light Mode Toggle
-- AI Mood Prediction History
-
----
-
-## 👩‍💻 Author
-
-Shubhi Tiwari  
-B.Tech CSE  
-Final Year Project
-
-GitHub: https://github.com/Shubhi-glitch
-
----
-
-## ⭐ If you like this project
-
-Give it a star on GitHub!
-
-
+- An expression is not the same as a feeling, and accuracy has not been measured across different faces or lighting
+- It is a demonstration, not a medical or therapy tool
+- It reacts to every small change. Averaging over a few seconds would make it calmer
